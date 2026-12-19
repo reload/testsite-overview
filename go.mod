@@ -1,6 +1,6 @@
 module github.com/reload/testsite-overview
 
-go 1.27.5
+go 1.28rc1
 
 require (
 	github.com/a-h/templ v0.3.1118
