@@ -7,9 +7,6 @@ jobs:
   build_and_test:
     name: Build and test
     runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -30,10 +27,6 @@ jobs:
         uses: robherley/go-test-action@v1.1.0
         with:
           testArguments: -race -cover -covermode=atomic -coverprofile=coverage.txt ./...
-      - name: Upload coverage report to Codecov
-        uses: codecov/codecov-action@v7
-        with:
-          use_oidc: true
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
       - name: Set up Docker Buildx
