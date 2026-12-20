@@ -15,6 +15,14 @@ jobs:
         uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
+      # templ output is committed. Fail fast if it drifts from the source.
+      - name: Check generated templ code is up to date
+        run: |
+          go tool templ generate
+          git diff --exit-code -- '*_templ.go' || {
+            echo "::error::Generated *_templ.go is stale. Run 'go tool templ generate' and commit."
+            exit 1
+          }
       - name: Run go test
         uses: robherley/go-test-action@v1.1.0
         with:
