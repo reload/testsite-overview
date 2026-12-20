@@ -1,6 +1,11 @@
 ---
 version: 2
 updates:
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: monthly
+      timezone: Europe/Copenhagen
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
